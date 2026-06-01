@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dipesh Tha Shrestha - Data Analyst and Data Engineer portfolio." />
+  <title>Dipesh Tha Shrestha | Data Analyst & Data Engineer</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #05070d;
+      --bg-soft: #0b1020;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-strong: rgba(255, 255, 255, 0.085);
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #f8fafc;
+      --muted: #aab4c6;
+      --soft: #dbeafe;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --violet: #8b5cf6;
+      --green: #22c55e;
+      --orange: #f59e0b;
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+      --radius: 28px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(59,130,246,.24), transparent 34%),
+        radial-gradient(circle at 90% 5%, rgba(139,92,246,.20), transparent 30%),
+        radial-gradient(circle at 60% 90%, rgba(34,211,238,.13), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black 0%, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 2;
+    }
+
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 36px));
+      height: 68px;
+      padding: 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(5, 7, 13, .72);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 20px 80px rgba(0,0,0,.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      opacity: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 40px rgba(59,130,246,.28);
+    }
+
+    .brand-status {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 999px;
+      box-shadow: 0 0 20px var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn, .resume-btn {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-radius: 14px;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 850;
+      transition: .25s ease;
+    }
+
+    .icon-btn { width: 42px; }
+    .resume-btn { padding: 0 16px; background: linear-gradient(135deg, var(--blue), var(--violet)); border-color: transparent; }
+
+    .icon-btn:hover, .resume-btn:hover, .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(59,130,246,.18);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      gap: 58px;
+      align-items: center;
+      padding: 128px 0 70px;
+    }
+
+    .portrait-card {
+      position: relative;
+      border-radius: 34px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      padding: 16px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(50px) rotate(-2deg);
+    }
+
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 34px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(34,211,238,.7), rgba(139,92,246,.7), transparent);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .portrait-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1.08;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+      filter: saturate(1.03) contrast(1.02);
+    }
+
+    .portrait-meta {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini {
+      padding: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.045);
+      border-radius: 18px;
+    }
+
+    .mini strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 3px;
+    }
+
+    .mini span {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .hero-content { position: relative; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.055);
+      color: var(--soft);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .93rem;
+      margin-bottom: 22px;
+      opacity: 0;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 20px var(--green);
+    }
+
+    h1 {
+      font-size: clamp(3.9rem, 9vw, 8.3rem);
+      line-height: .86;
+      letter-spacing: -.09em;
+      margin-bottom: 26px;
+      opacity: 0;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, #93c5fd 35%, #a78bfa 70%, #67e8f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lede {
+      color: #cbd5e1;
+      font-size: clamp(1.08rem, 1.7vw, 1.32rem);
+      line-height: 1.72;
+      max-width: 735px;
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #dbeafe;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-weight: 750;
+      font-size: .92rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      opacity: 0;
+    }
+
+    .btn {
+      border-radius: 16px;
+      min-height: 52px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 900;
+      border: 1px solid var(--border);
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      border-color: transparent;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.055);
+      color: var(--text);
+    }
+
+    .metric-strip {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      opacity: 0;
+    }
+
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(255,255,255,.052);
+      padding: 18px;
+    }
+
+    .metric strong {
+      font-size: 1.8rem;
+      display: block;
+      letter-spacing: -.04em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .marquee {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-block: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      overflow: hidden;
+      padding: 18px 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 42px;
+      white-space: nowrap;
+      font-weight: 950;
+      color: #dbeafe;
+      letter-spacing: .06em;
+    }
+
+    section { padding: 92px 0; }
+
+    .section-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+
+    .kicker {
+      color: var(--cyan);
+      font-size: .8rem;
+      font-weight: 950;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      letter-spacing: -.075em;
+      line-height: .95;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 1.05rem;
+      max-width: 680px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 70px rgba(0,0,0,.2);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(42px);
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.18), transparent 70%);
+      right: -100px;
+      top: -100px;
+      pointer-events: none;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    .panel h3 {
+      font-size: 1.32rem;
+      margin-bottom: 10px;
+      letter-spacing: -.02em;
+    }
+
+    .panel p, .panel li {
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .panel ul { padding-left: 18px; margin-top: 14px; }
+
+    .journey-photo {
+      min-height: 520px;
+      background:
+        linear-gradient(180deg, rgba(5,7,13,.05), rgba(5,7,13,.92)),
+        url("assets/graduation.jpeg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: end;
+    }
+
+    .journey-photo div { position: relative; z-index: 1; }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .year {
+      color: var(--cyan);
+      font-weight: 950;
+    }
+
+    .project-card {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+    }
+
+    .project-visual {
+      height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 22px;
+      overflow: hidden;
+      position: relative;
+      background: #111827;
+    }
+
+    .mock-browser {
+      height: 100%;
+      background: linear-gradient(135deg, rgba(59,130,246,.32), rgba(139,92,246,.2)), #0b1020;
+      padding: 16px;
+    }
+
+    .mock-top {
+      height: 16px;
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.36);
+    }
+
+    .mock-line {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.2);
+      margin-bottom: 10px;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mock-box {
+      min-height: 72px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .project-card h3 {
+      font-size: 1.6rem;
+      letter-spacing: -.04em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: #dbeafe;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 850;
+      opacity: 0;
+      transform: translateY(12px) scale(.86);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .small-btn {
+      min-height: 42px;
+      border-radius: 13px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 850;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.055);
+      transition: .25s;
+    }
+
+    .small-btn.primary {
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      border-color: transparent;
+    }
+
+    .small-btn:hover { transform: translateY(-2px); }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      border-radius: 999px;
+      padding: 11px 14px;
+      font-weight: 900;
+      color: #dbeafe;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .hire-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .hire-item {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.045);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .hire-item strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 7px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 76px 26px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34,211,238,.22), transparent 32%),
+        radial-gradient(circle at 80% 10%, rgba(139,92,246,.25), transparent 36%),
+        var(--card);
+    }
+
+    .cta h2 {
+      max-width: 800px;
+      margin: 0 auto 18px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 32px 0 50px;
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 115px; }
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
+      .span-4, .span-5, .span-6, .span-7, .span-12 { grid-column: span 12; }
+      .hire-grid { grid-template-columns: 1fr; }
+      .section-top { display: block; }
+      .section-copy { margin-top: 18px; }
+    }
+
+    @media (max-width: 560px) {
+      .site-shell, nav { width: min(100% - 24px, 1180px); }
+      nav { height: 62px; }
+      .brand span.logo-name { display: none; }
+      .resume-btn { display: none; }
+      h1 { font-size: 3.8rem; }
+      .hero-buttons .btn { width: 100%; }
+      .metric-strip { grid-template-columns: 1fr; }
+      .portrait-meta { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <nav>
+    <a href="#top" class="brand">
+      <span class="brand-mark">D</span>
+      <span class="logo-name">Dipesh Tha Shrestha</span>
+      <span class="brand-status"></span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#journey">Journey</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <a class="icon-btn" href="https://github.com/dipeshthashrestha" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/dipesh-tha-shrestha/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+      <a class="resume-btn" href="assets/Dipesh_ThaShrestha_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+  </nav>
+
+  <main class="site-shell">
+    <header class="hero" id="top">
+      <div class="portrait-card">
+        <img src="assets/headshot.png" alt="Dipesh Tha Shrestha professional headshot" />
+        <div class="portrait-meta">
+          <div class="mini"><strong>MS</strong><span>Computer Science</span></div>
+          <div class="mini"><strong>Boston</strong><span>Massachusetts, USA</span></div>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="eyebrow"><span class="dot"></span> Data Analyst • Data Engineer • Problem Solver</div>
+        <h1>Dipesh Tha <span class="gradient-text">Shrestha</span></h1>
+        <p class="hero-lede">
+          MS Computer Science graduate with strong skills in Python, SQL, machine learning, dashboards,
+          and data storytelling - building practical data solutions with a business-first mindset.
+        </p>
+
+        <div class="hero-meta">
+          <span class="pill">📍 Boston, MA</span>
+          <span class="pill">🟢 Open to Work</span>
+          <span class="pill">F-1 OPT Authorized</span>
+          <span class="pill">Data Analytics + BI + ML</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#projects">View Featured Projects</a>
+          <a class="btn btn-secondary" href="assets/Dipesh_ThaShrestha_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume</a>
+          <a class="btn btn-secondary" href="mailto:dipeshthashrestha1@gmail.com">Email Me</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/dipesh-tha-shrestha/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+
+        <div class="metric-strip">
+          <div class="metric"><strong class="counter" data-count="5">0</strong><span>Years tech + business exposure</span></div>
+          <div class="metric"><strong class="counter" data-count="3">0</strong><span>Featured data projects</span></div>
+          <div class="metric"><strong class="counter" data-count="6">0</strong><span>Core analytics tools</span></div>
+          <div class="metric"><strong>MS</strong><span>Computer Science</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>PYTHON</span><span>SQL</span><span>PANDAS</span><span>NUMPY</span><span>TABLEAU</span><span>MYSQL</span><span>SCIKIT-LEARN</span><span>XGBOOST</span><span>SEO ANALYTICS</span>
+        <span>PYTHON</span><span>SQL</span><span>PANDAS</span><span>NUMPY</span><span>TABLEAU</span><span>MYSQL</span><span>SCIKIT-LEARN</span><span>XGBOOST</span><span>SEO ANALYTICS</span>
+      </div>
+    </div>
+
+    <section id="journey">
+      <div class="section-top">
+        <div>
+          <div class="kicker">Journey</div>
+          <h2>From Nepal to Boston, built through resilience.</h2>
+        </div>
+        <p class="section-copy">
+          My path combines computer science, business operations, marketing analytics, IT support,
+          and hands-on project building. That mix helps me understand both the data and the people who use it.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="panel journey-photo span-5">
+          <div>
+            <h3>Graduated with MS Computer Science</h3>
+            <p>Fitchburg State University - focused on data, analytics, and machine-learning foundations.</p>
+          </div>
+        </div>
+
+        <div class="panel span-7">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="year">2019</div>
+              <div><h3>Bachelor's in Computer Science</h3><p>Built a foundation in programming, systems, and software development.</p></div>
+            </div>
+            <div class="timeline-item">
+              <div class="year">2022</div>
+              <div><h3>Business + Operations</h3><p>Managed workflow, customer communication, digital marketing, and business coordination at Dev Water Solution.</p></div>
+            </div>
+            <div class="timeline-item">
+              <div class="year">2024</div>
+              <div><h3>Moved into US graduate study</h3><p>Continued technical growth through cybersecurity, data science, and computer science coursework.</p></div>
+            </div>
+            <div class="timeline-item">
+              <div class="year">2026</div>
+              <div><h3>Data career focus</h3><p>Targeting Data Analyst, Data Engineer, BI, and ML Analyst roles with full-time OPT authorization.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-top">
+        <div>
+          <div class="kicker">Featured Projects</div>
+          <h2>Data solutions that show range.</h2>
+        </div>
+        <p class="section-copy">
+          I focus on projects that connect analysis, product thinking, and practical business value.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="panel project-card span-4">
+          <div>
+            <div class="project-visual">
+              <div class="mock-browser">
+                <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+                <div class="mock-line" style="width:72%"></div>
+                <div class="mock-line" style="width:48%"></div>
+                <div class="mock-grid"><div class="mock-box"></div><div class="mock-box"></div></div>
+              </div>
+            </div>
+            <h3>Investing University</h3>
+            <p>Educational web platform that teaches investing fundamentals, compound interest, financial literacy, famous investors, and beginner-friendly wealth-building concepts.</p>
+            <div class="tags"><span class="tag">Web App</span><span class="tag">Finance</span><span class="tag">Education</span></div>
+          </div>
+          <div class="project-actions">
+            <a class="small-btn primary" href="https://dipeshthashrestha.github.io/investinguniversity/index.html" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a class="small-btn" href="https://github.com/dipeshthashrestha" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="panel project-card span-4">
+          <div>
+            <div class="project-visual">
+              <div class="mock-browser" style="background:linear-gradient(135deg,rgba(245,158,11,.32),rgba(15,23,42,.75)),#0b1020">
+                <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+                <div class="mock-grid" style="grid-template-columns:repeat(3,1fr)">
+                  <div class="mock-box"></div><div class="mock-box"></div><div class="mock-box"></div>
+                  <div class="mock-box"></div><div class="mock-box"></div><div class="mock-box"></div>
+                </div>
+              </div>
+            </div>
+            <h3>Baghchal Two with AI</h3>
+            <p>Interactive Nepali strategy board game combining traditional gameplay with AI-powered logic and modern browser-based interaction.</p>
+            <div class="tags"><span class="tag">AI Game</span><span class="tag">JavaScript</span><span class="tag">Strategy</span></div>
+          </div>
+          <div class="project-actions">
+            <a class="small-btn primary" href="https://dipeshthashrestha.github.io/baghchal-two-with-ai/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+            <a class="small-btn" href="https://github.com/dipeshthashrestha" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="panel project-card span-4">
+          <div>
+            <div class="project-visual">
+              <div class="mock-browser" style="background:linear-gradient(135deg,rgba(34,197,94,.30),rgba(59,130,246,.20)),#0b1020">
+                <div class="mock-top"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span></div>
+                <div class="mock-grid">
+                  <div class="mock-box" style="min-height:120px"></div>
+                  <div>
+                    <div class="mock-line" style="width:85%"></div>
+                    <div class="mock-line" style="width:60%"></div>
+                    <div class="mock-line" style="width:75%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3>Used Car Price Prediction</h3>
+            <p>End-to-end ML workflow to estimate used vehicle resale prices using real-world listing data, cleaning, feature engineering, regression, and model evaluation.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">XGBoost</span><span class="tag">ML</span></div>
+          </div>
+          <div class="project-actions">
+            <a class="small-btn" href="https://github.com/dipeshthashrestha" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-top">
+        <div>
+          <div class="kicker">Skills</div>
+          <h2>Analysis, engineering, and storytelling.</h2>
+        </div>
+        <p class="section-copy">
+          My toolkit is built around finding patterns, cleaning messy data, creating models,
+          and communicating insights clearly.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="panel span-7">
+          <h3>Technical Skills</h3>
+          <div class="skill-cloud" style="margin-top:18px;">
+            <span class="skill">Python</span><span class="skill">SQL</span><span class="skill">Pandas</span><span class="skill">NumPy</span><span class="skill">Excel</span><span class="skill">Tableau</span><span class="skill">Matplotlib</span><span class="skill">Scikit-learn</span><span class="skill">XGBoost</span><span class="skill">Regression</span><span class="skill">Classification</span><span class="skill">MySQL</span><span class="skill">ETL Concepts</span><span class="skill">GitHub</span><span class="skill">Jupyter</span><span class="skill">SEO Analytics</span>
+          </div>
+        </div>
+
+        <div class="panel span-5">
+          <h3>Why this combination matters</h3>
+          <ul>
+            <li>Computer science foundation for technical depth.</li>
+            <li>Business operations background for practical problem solving.</li>
+            <li>Digital marketing analytics experience for KPI-driven thinking.</li>
+            <li>Machine learning projects for predictive modeling practice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-top">
+        <div>
+          <div class="kicker">Experience</div>
+          <h2>Work that connects data and business.</h2>
+        </div>
+        <p class="section-copy">
+          My experience sits across operations, digital analytics, IT support, and graduate-level computer science work.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="panel span-6">
+          <div class="year">Oct 2022 - Oct 2023</div>
+          <h3>General Manager - Dev Water Solution</h3>
+          <p>Managed business operations, customer communication, workflow coordination, vendors, and daily service delivery for a water treatment business.</p>
+        </div>
+        <div class="panel span-6">
+          <div class="year">May 2022 - Aug 2022</div>
+          <h3>Digital Marketing & Analytics - Pedals Group</h3>
+          <p>Supported SEO, content performance tracking, keyword research, social media marketing, audience engagement analysis, and campaign reporting.</p>
+        </div>
+        <div class="panel span-6">
+          <div class="year">2025 - 2026</div>
+          <h3>Dining Services Student Worker - Fitchburg State University</h3>
+          <p>Supported daily university dining operations while balancing graduate coursework and technical projects.</p>
+        </div>
+        <div class="panel span-6">
+          <div class="year">Education</div>
+          <h3>MS Computer Science - Fitchburg State University</h3>
+          <p>Graduated May 2026. Focus areas include data science, analytics, databases, and machine-learning foundations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hire">
+      <div class="section-top">
+        <div>
+          <div class="kicker">Why Hire Me</div>
+          <h2>Not just technical. Useful.</h2>
+        </div>
+      </div>
+
+      <div class="panel span-12">
+        <div class="hire-grid">
+          <div class="hire-item"><strong>Data + Business</strong><p>I understand business needs, not only technical tasks.</p></div>
+          <div class="hire-item"><strong>Clear Communication</strong><p>I can explain insights, dashboards, and project results simply.</p></div>
+          <div class="hire-item"><strong>Builder Mindset</strong><p>I like turning ideas into working tools, reports, and products.</p></div>
+          <div class="hire-item"><strong>International Perspective</strong><p>Nepal to Boston gave me adaptability, resilience, and perspective.</p></div>
+          <div class="hire-item"><strong>Hands-on Projects</strong><p>Experience with ML, analytics, dashboards, and web projects.</p></div>
+          <div class="hire-item"><strong>Full-time Authorized</strong><p>Authorized to work full-time in the United States under F-1 OPT.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="panel cta">
+        <div class="kicker">Contact</div>
+        <h2>Let’s build something useful with data.</h2>
+        <p>
+          I’m open to Data Analyst, Data Engineer, BI Analyst, and entry-level Machine Learning Analyst roles.
+        </p>
+        <div class="hero-buttons" style="justify-content:center; opacity:1;">
+          <a class="btn btn-primary" href="mailto:dipeshthashrestha1@gmail.com">dipeshthashrestha1@gmail.com</a>
+          <a class="btn btn-secondary" href="assets/Dipesh_ThaShrestha_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/dipesh-tha-shrestha/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/dipeshthashrestha" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Dipesh Tha Shrestha. Designed with HTML, CSS, and Anime.js.
+    </footer>
+  </main>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion) {
+      anime({ targets: "nav", opacity: [0, 1], translateY: [-16, 0], duration: 700, easing: "easeOutExpo" });
+
+      anime.timeline({ easing: "easeOutExpo" })
+        .add({ targets: ".portrait-card", opacity: [0, 1], translateY: [60, 0], rotate: [-2, 0], duration: 900 })
+        .add({ targets: ".eyebrow", opacity: [0, 1], translateY: [-20, 0], duration: 650 }, "-=560")
+        .add({ targets: "h1", opacity: [0, 1], translateY: [80, 0], duration: 950 }, "-=440")
+        .add({ targets: ".hero-lede", opacity: [0, 1], translateY: [34, 0], duration: 800 }, "-=560")
+        .add({ targets: ".hero-meta", opacity: [0, 1], translateY: [24, 0], duration: 650 }, "-=500")
+        .add({ targets: ".hero-buttons", opacity: [0, 1], translateY: [24, 0], duration: 650 }, "-=460")
+        .add({ targets: ".metric-strip", opacity: [0, 1], translateY: [28, 0], duration: 700 }, "-=420");
+
+      anime({
+        targets: ".brand-status, .dot",
+        scale: [1, 1.6],
+        opacity: [1, .55],
+        duration: 900,
+        direction: "alternate",
+        loop: true,
+        easing: "easeInOutSine"
+      });
+
+      anime({
+        targets: ".marquee-track",
+        translateX: ["0%", "-50%"],
+        duration: 18000,
+        loop: true,
+        easing: "linear"
+      });
+
+      document.querySelectorAll(".counter").forEach((el) => {
+        anime({
+          targets: el,
+          innerHTML: [0, Number(el.dataset.count)],
+          round: 1,
+          duration: 1500,
+          delay: 950,
+          easing: "easeOutExpo"
+        });
+      });
+
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left - rect.width / 2;
+          const y = event.clientY - rect.top - rect.height / 2;
+          anime.remove(card);
+          anime({
+            targets: card,
+            rotateY: x / 34,
+            rotateX: -y / 34,
+            scale: 1.018,
+            duration: 300,
+            easing: "easeOutQuad"
+          });
+        });
+
+        card.addEventListener("mouseleave", () => {
+          anime.remove(card);
+          anime({
+            targets: card,
+            rotateY: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 600,
+            easing: "easeOutElastic(1, .55)"
+          });
+        });
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            anime({
+              targets: entry.target.querySelectorAll(".panel"),
+              opacity: [0, 1],
+              translateY: [42, 0],
+              delay: anime.stagger(110),
+              duration: 820,
+              easing: "easeOutExpo"
+            });
+
+            anime({
+              targets: entry.target.querySelectorAll(".tag, .skill"),
+              opacity: [0, 1],
+              translateY: [14, 0],
+              scale: [.86, 1],
+              delay: anime.stagger(45, { start: 260 }),
+              duration: 580,
+              easing: "easeOutBack"
+            });
+
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .15 });
+
+      document.querySelectorAll("section").forEach((section) => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
